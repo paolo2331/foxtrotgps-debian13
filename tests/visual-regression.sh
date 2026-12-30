@@ -65,12 +65,12 @@ capture_case()
 
 		case "$3" in
 			main-window)
-				"$2" --gui=../data/foxtrotgps.glade >"$1/app.log" 2>&1 &
+				"$2" --gui=../data/foxtrotgps.ui >"$1/app.log" 2>&1 &
 				app_pid=$!
 				sleep 5
 				;;
 			poi-add)
-				"$2" --gui=../data/foxtrotgps.glade >"$1/app.log" 2>&1 &
+				"$2" --gui=../data/foxtrotgps.ui >"$1/app.log" 2>&1 &
 				app_pid=$!
 				sleep 3
 				xdotool mousemove --sync 260 200 click 3

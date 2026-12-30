@@ -15,7 +15,7 @@ dist_data_convert_DATA = org.foxtrotgps.convert
 @GSETTINGS_RULES@
 
 
-dist_pkgdata_DATA = foxtrotgps.glade
+dist_pkgdata_DATA = foxtrotgps.ui
 
 EXTRA_DIST = $(foxtrotgps_data_in_files) $(gsettings_SCHEMAS)
 DISTCLEANFILES = $(foxtrotgps_data_in_files:.desktop.in=.desktop)

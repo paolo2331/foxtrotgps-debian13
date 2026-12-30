@@ -4,7 +4,6 @@
 
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #define MSG_SEND_URL "http://tangogps.org/friends/msg_send.php"
 
@@ -97,8 +96,8 @@ typedef struct {
 
 extern GdkPixmap 	*pixmap;
 
-extern const char	*gladefile;
-extern GladeXML		*gladexml;
+extern const char	*uifile;
+extern GtkBuilder		*builder;
 
 extern GtkWidget	*window1, *window2;
 extern GtkWidget	*map_drawable;

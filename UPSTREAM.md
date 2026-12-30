@@ -41,12 +41,13 @@ The source uses Autoconf, Automake, Libtool, and `pkg-config`. `configure.ac` ch
 
 The source package's build metadata also lists gettext/intltool, help2man, texinfo, ImageMagick, libsoup, and the Debian helper tools. Its packaging creates local links for the bundled screenshots and changelog before building documentation; a direct source build needs the same setup.
 
-## Existing tests and baseline results
+## Original baseline tests and pre-port results
 
-The imported upstream source contains no test files and declares no Automake `TESTS` or `check_PROGRAMS`; its original `make check` only performs translation-file checks. This branch adds four GLib regression cases under `tests/` for angle conversion, Web Mercator round trips, distance/bearing, and coordinate formatting. They run through Automake's `make check` target.
+The imported upstream source contains no test files and declares no Automake `TESTS` or `check_PROGRAMS`; its original `make check` only performs translation-file checks. The imported baseline had no functional tests. The port now includes four GLib converter cases plus GtkBuilder resource smoke and visual UI checks under tests/; they run through Automake's make check target.
 
 - **Ubuntu 24.04 reference build and tests:** `./autogen.sh`, `./configure`, `make -C doc stamp-vti`, `make -j2`, and `make check` completed successfully. The translation check and all four converter cases passed. The build emitted legacy Autoconf and GTK deprecation warnings.
 - **Reproduce in Docker:** `docker build -f ci/Dockerfile.legacy-baseline -t foxtrotgps-baseline .` installs the legacy build dependencies, builds the application, and runs the test suite.
-- **Debian 13 configure check:** GTK 2 development files are available, but `libglade2-dev` has no candidate. With Autotools, GTK 2, and intltool prerequisites installed, `configure` stops at `PKG_CHECK_MODULES(GLADE, [libglade-2.0])` because pkg-config cannot find `libglade-2.0`.
+- **Historical pre-port Debian 13 configure check:** GTK 2 development files were available, but libglade2-dev had no candidate. The original source stopped at PKG_CHECK_MODULES(GLADE, [libglade-2.0]).
+- **Current GtkBuilder port validation:** docker build -f ci/Dockerfile.debian13 -t foxtrotgps-debian13-gtkbuilder . builds the source and passes all three make check tests on Debian 13 without libglade.
 
-The Ubuntu container is a reference environment for this baseline; it does not claim Debian 13 compatibility. The missing libglade dependency remains the porting blocker.
+The Ubuntu container remains a reference environment for the unmodified upstream baseline. Current Debian 13 validation is recorded in COMPATIBILITY.md.

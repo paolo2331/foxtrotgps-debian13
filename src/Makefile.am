@@ -8,7 +8,6 @@ AM_CPPFLAGS = \
 	-DPACKAGE_LIBEXEC_DIR="\"$(pkglibexecdir)\"" \
 	\
 	$(GTK_CFLAGS) \
-	$(GLADE_CFLAGS) \
 	$(LIBCURL_CFLAGS) \
 	$(SQLITE_CFLAGS) \
 	$(LIBEXIF_CFLAGS) \
@@ -61,7 +60,6 @@ foxtrotgps_LDFLAGS = -export-dynamic
 
 foxtrotgps_LDADD =  \
 	$(GTK_LIBS) \
-	$(GLADE_LIBS) \
 	$(LIBCURL_LIBS) \
 	$(SQLITE_LIBS) \
 	$(LIBEXIF_LIBS) \

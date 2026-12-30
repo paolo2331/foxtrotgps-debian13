@@ -1,6 +1,7 @@
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
+
+#define UI_FILE "../data/foxtrotgps.ui"
 
 static const char *root_ids[] = {
 	"window1",
@@ -14,6 +15,26 @@ static const char *root_ids[] = {
 	"win13_biggeo",
 	NULL
 };
+
+static GtkBuilder *
+load_root(const char *root_id)
+{
+	GtkBuilder *builder = gtk_builder_new();
+	gchar *objects[] = { (gchar *) root_id, NULL };
+	GError *error = NULL;
+
+	if (gtk_builder_add_objects_from_file(builder, UI_FILE, objects,
+	                                      &error) == 0) {
+		g_printerr("Could not load UI root %s: %s\n", root_id,
+		           error ? error->message : "unknown GtkBuilder error");
+		if (error)
+			g_error_free(error);
+		g_object_unref(builder);
+		return NULL;
+	}
+
+	return builder;
+}
 
 static void
 drain_events(void)
@@ -32,10 +53,8 @@ main(int argc, char **argv)
 		return 1;
 	}
 
-	glade_init();
-
 	if (argc == 3 && strcmp(argv[1], "--track-list") == 0) {
-		GladeXML *xml;
+		GtkBuilder *builder;
 		GtkWidget *window;
 		GtkWidget *list_box;
 		GtkWidget *row;
@@ -47,19 +66,18 @@ main(int argc, char **argv)
 			return 1;
 		}
 		filename = g_path_get_basename(argv[2]);
-		xml = glade_xml_new("../data/foxtrotgps.glade", "window12", NULL);
-		if (xml == NULL) {
-			g_printerr("Could not load UI root: window12\n");
+		builder = load_root("window12");
+		if (builder == NULL) {
 			g_free(filename);
 			return 1;
 		}
 
-		window = glade_xml_get_widget(xml, "window12");
-		list_box = glade_xml_get_widget(xml, "vbox39");
+		window = GTK_WIDGET(gtk_builder_get_object(builder, "window12"));
+		list_box = GTK_WIDGET(gtk_builder_get_object(builder, "vbox39"));
 		if (window == NULL || list_box == NULL) {
 			g_printerr("Track list UI is incomplete\n");
 			g_free(filename);
-			g_object_unref(xml);
+			g_object_unref(builder);
 			return 1;
 		}
 
@@ -73,26 +91,23 @@ main(int argc, char **argv)
 		gtk_widget_show_all(window);
 		gtk_main();
 		gtk_widget_destroy(window);
-		g_object_unref(xml);
+		g_object_unref(builder);
 		return 0;
 	}
 
 	for (i = 0; root_ids[i] != NULL; i++) {
 		const char *root_id = root_ids[i];
-		GladeXML *xml;
+		GtkBuilder *builder = load_root(root_id);
 		GtkWidget *window;
 
-		xml = glade_xml_new("../data/foxtrotgps.glade", root_id, NULL);
-		if (xml == NULL) {
-			g_printerr("Could not load UI root: %s\n", root_id);
+		if (builder == NULL)
 			return 1;
-		}
 
-		window = glade_xml_get_widget(xml, root_id);
+		window = GTK_WIDGET(gtk_builder_get_object(builder, root_id));
 		if (window == NULL || !GTK_IS_WINDOW(window)) {
 			g_printerr("UI root is missing or is not a window: %s\n",
 			           root_id);
-			g_object_unref(xml);
+			g_object_unref(builder);
 			return 1;
 		}
 
@@ -102,13 +117,13 @@ main(int argc, char **argv)
 		if (!GTK_WIDGET_VISIBLE(window)) {
 			g_printerr("UI root did not become visible: %s\n", root_id);
 			gtk_widget_destroy(window);
-			g_object_unref(xml);
+			g_object_unref(builder);
 			return 1;
 		}
 
 		gtk_widget_destroy(window);
 		drain_events();
-		g_object_unref(xml);
+		g_object_unref(builder);
 		g_print("Loaded and closed %s\n", root_id);
 	}
 

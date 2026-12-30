@@ -11,24 +11,96 @@
 #include <stdio.h>
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "support.h"
+
+#define UI_BUILDER_DATA_KEY "foxtrotgps-ui-builder"
+
+GtkBuilder *
+ui_builder_new (const gchar *filename,
+                const gchar *root_object,
+                const gchar *translation_domain)
+{
+  GtkBuilder *builder = gtk_builder_new ();
+  GError *error = NULL;
+  gint loaded;
+
+  gtk_builder_set_translation_domain (builder, translation_domain);
+
+  if (root_object)
+    {
+      gchar *objects[] = { (gchar *) root_object, NULL };
+      loaded = gtk_builder_add_objects_from_file (builder, filename,
+                                                  objects, &error);
+    }
+  else
+    loaded = gtk_builder_add_from_file (builder, filename, &error);
+
+  if (loaded == 0)
+    {
+      g_warning ("Could not load UI file %s: %s", filename,
+                 error ? error->message : "unknown GtkBuilder error");
+      if (error)
+        g_error_free (error);
+      g_object_unref (builder);
+      return NULL;
+    }
+
+  {
+    GSList *objects = gtk_builder_get_objects (builder);
+    GSList *item;
+
+    for (item = objects; item; item = item->next)
+      g_object_set_data (G_OBJECT (item->data), UI_BUILDER_DATA_KEY, builder);
+    g_slist_free (objects);
+  }
+
+  return builder;
+}
+
+void
+ui_builder_connect_signals (GtkBuilder *builder)
+{
+  gtk_builder_connect_signals (builder, NULL);
+}
+
+GtkWidget *
+ui_builder_get_widget (GtkBuilder *builder,
+                       const gchar *widget_name)
+{
+  GObject *object = gtk_builder_get_object (builder, widget_name);
+
+  if (GTK_IS_WIDGET (object))
+    return GTK_WIDGET (object);
+
+  if (GTK_IS_ACTION (object))
+    {
+      GSList *proxies = gtk_action_get_proxies (GTK_ACTION (object));
+      GtkWidget *widget = proxies ? GTK_WIDGET (proxies->data) : NULL;
+      g_slist_free (proxies);
+      if (widget)
+        return widget;
+    }
+
+  g_warning ("Widget not found: %s", widget_name);
+  return NULL;
+}
 
 GtkWidget*
 lookup_widget                          (GtkWidget       *widget,
                                         const gchar     *widget_name)
 {
   GtkWidget *parent, *found_widget;
-  GladeXML *gladexml;
+  GtkBuilder *builder;
 
   for (;;)
     {
-      if ((gladexml = glade_get_widget_tree (widget)))
+      builder = g_object_get_data (G_OBJECT (widget), UI_BUILDER_DATA_KEY);
+      if (builder)
         {
-          found_widget = glade_xml_get_widget (gladexml, widget_name);
-
-          return found_widget;
+          found_widget = ui_builder_get_widget (builder, widget_name);
+          if (found_widget)
+            return found_widget;
         }
 
       if (GTK_IS_MENU (widget))
@@ -135,7 +207,7 @@ create_pixbuf                          (const gchar     *filename)
 
 
 void
-glade_set_atk_action_description       (AtkAction       *action,
+atk_action_set_description_by_name       (AtkAction       *action,
                                         const gchar     *action_name,
                                         const gchar     *description)
 {

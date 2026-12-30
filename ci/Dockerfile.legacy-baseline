@@ -1,5 +1,5 @@
 # Transitional build/test environment for the imported upstream baseline.
-# The Debian 13 port will remove the GTK 2 libglade dependency.
+# Historical upstream baseline environment; the Debian 13 port uses Dockerfile.debian13.
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive

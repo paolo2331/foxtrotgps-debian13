@@ -34,12 +34,16 @@
  */
 
 /*
- * This function returns a widget in a component created by Glade.
- * Call it with the toplevel widget in the component (i.e. a window/dialog),
- * or alternatively any widget in the component, and the name of the widget
- * you want returned.
+ * Return a named widget from the GtkBuilder resource containing widget.
  */
 GtkWidget*  lookup_widget              (GtkWidget       *widget,
+                                        const gchar     *widget_name);
+
+GtkBuilder* ui_builder_new              (const gchar     *filename,
+                                        const gchar     *root_object,
+                                        const gchar     *translation_domain);
+void        ui_builder_connect_signals (GtkBuilder      *builder);
+GtkWidget*  ui_builder_get_widget      (GtkBuilder      *builder,
                                         const gchar     *widget_name);
 
 
@@ -59,7 +63,7 @@ GtkWidget*  create_pixmap              (GtkWidget       *widget,
 GdkPixbuf*  create_pixbuf              (const gchar     *filename);
 
 /* This is used to set ATK action descriptions. */
-void        glade_set_atk_action_description (AtkAction       *action,
+void        atk_action_set_description_by_name (AtkAction       *action,
                                               const gchar     *action_name,
                                               const gchar     *description);
 

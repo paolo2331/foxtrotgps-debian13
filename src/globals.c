@@ -6,9 +6,9 @@
 
 GdkPixmap *pixmap = NULL;
 
-const char *gladefile =
-	PACKAGE_DATA_DIR "/" PACKAGE "/" PACKAGE ".glade";
-GladeXML *gladexml = NULL;
+const char *uifile =
+	PACKAGE_DATA_DIR "/" PACKAGE "/" PACKAGE ".ui";
+GtkBuilder *builder = NULL;
 
 GtkWidget *window1 = NULL;
 GtkWidget *window2 = NULL;
