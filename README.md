@@ -1,5 +1,7 @@
 # foxtrotgps-debian13
 
-> **Work in progress:** This port is not ready to run. Cloning this repository will not give you a working FoxtrotGPS application yet. Build and usage instructions will be added when the port is ready.
+> **Work in progress:** This repository is not a ready-to-run Debian 13 port. Cloning it will not give you a FoxtrotGPS application that runs on Debian 13 yet.
 
-A community-maintained Debian 13 port of FoxtrotGPS. Modernising the original GPL-2.0 application, replacing obsolete libglade components with GtkBuilder, updating dependencies, and providing native Debian packages.
+The code baseline is FoxtrotGPS `1.2.2+bzr332`. It still uses GTK 2 and libglade; Debian 13 compatibility work is not complete. The project goal is to remove the obsolete dependency, preserve FoxtrotGPS behavior, and provide a native Debian package.
+
+See [AGENT.md](AGENT.md) for the port plan and [UPSTREAM.md](UPSTREAM.md) for source provenance and baseline build/test findings.

@@ -1,0 +1,52 @@
+# Upstream source baseline
+
+## Provenance
+
+- Project: FoxtrotGPS
+- Upstream version: `1.2.2+bzr332` (Bazaar revision 332)
+- Source package: Ubuntu Noble `foxtrotgps 1.2.2+bzr332-1build4`, universe component
+- Source package directory: <https://archive.ubuntu.com/ubuntu/pool/universe/f/foxtrotgps/>
+- Package metadata: <https://packages.ubuntu.com/source/noble/foxtrotgps>
+- Retrieval: downloaded with `apt-get source --download-only foxtrotgps=1.2.2+bzr332-1build4` from an Ubuntu 24.04 container. APT validated the source index using the Ubuntu archive keyring; the archive files match the SHA-256 values in the source descriptor.
+- Upstream files imported: the `.orig.tar.gz`, `.orig-changelog.tar.gz`, and `.orig-screenshots.tar.gz` contents. The upstream `README` remains at its original path; the port status is documented in `README.md`.
+- The Ubuntu/Debian packaging tarball was inspected but is not imported as active `debian/` packaging. It requires the obsolete libglade development package and contains Ubuntu package metadata.
+
+### Source archive checksums
+
+SHA-256 values are from the source package descriptor:
+
+| Archive | SHA-256 |
+| --- | --- |
+| `foxtrotgps_1.2.2+bzr332.orig.tar.gz` | `fa1abc20d4dae87e021e9aee1990dc61c57d3b59df235d52219765d1a03529fa` |
+| `foxtrotgps_1.2.2+bzr332.orig-changelog.tar.gz` | `6ce8781aed520861decd3d6d5f7a1a6b55e9d013220784b7fd4f4bc36d5bd125` |
+| `foxtrotgps_1.2.2+bzr332.orig-screenshots.tar.gz` | `7896c9635d20ddbdea8c3d711d119d58dc6ab52501386c3ce684414761b6f235` |
+
+## License and copyright
+
+The application source includes `COPYING` with GNU GPL version 2. The manual in `doc/foxtrotgps.texi` separately declares Creative Commons Attribution-ShareAlike 3.0 Unported. Debian's machine-readable copyright record identifies Joshua Judson Rosen (2010-2012) and Marcus Bauer (2008-2010) for upstream files. Preserve all imported license, attribution, and copyright notices, including the manual's separate license. The source package's separate Debian packaging copyright applies only if that packaging is later reused.
+
+## Build system and dependencies
+
+The source uses Autoconf, Automake, Libtool, and `pkg-config`. `configure.ac` checks for:
+
+- GTK 2, GDK 2, and GThread
+- libglade 2
+- libcurl
+- SQLite 3
+- libexif
+- libxml2
+- libgps 2.90 or newer
+- BlueZ (optional; enables heart-rate monitor support)
+- GLib GSettings support
+
+The source package's build metadata also lists gettext/intltool, help2man, texinfo, ImageMagick, libsoup, and the Debian helper tools. Its packaging creates local links for the bundled screenshots and changelog before building documentation; a direct source build needs the same setup.
+
+## Existing tests and baseline results
+
+The imported upstream source contains no test files and declares no Automake `TESTS` or `check_PROGRAMS`; its original `make check` only performs translation-file checks. This branch adds four GLib regression cases under `tests/` for angle conversion, Web Mercator round trips, distance/bearing, and coordinate formatting. They run through Automake's `make check` target.
+
+- **Ubuntu 24.04 reference build and tests:** `./autogen.sh`, `./configure`, `make -C doc stamp-vti`, `make -j2`, and `make check` completed successfully. The translation check and all four converter cases passed. The build emitted legacy Autoconf and GTK deprecation warnings.
+- **Reproduce in Docker:** `docker build -f ci/Dockerfile.legacy-baseline -t foxtrotgps-baseline .` installs the legacy build dependencies, builds the application, and runs the test suite.
+- **Debian 13 configure check:** GTK 2 development files are available, but `libglade2-dev` has no candidate. With Autotools, GTK 2, and intltool prerequisites installed, `configure` stops at `PKG_CHECK_MODULES(GLADE, [libglade-2.0])` because pkg-config cannot find `libglade-2.0`.
+
+The Ubuntu container is a reference environment for this baseline; it does not claim Debian 13 compatibility. The missing libglade dependency remains the porting blocker.

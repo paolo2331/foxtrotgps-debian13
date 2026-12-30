@@ -15,6 +15,16 @@ This repository is a downstream fork/port of FoxtrotGPS. Keep upstream attributi
 - Build and run checks in Debian 13. Do not claim compatibility based only on another distribution or an older Debian release.
 - Do not add credentials, local machine configuration, generated build output, or downloaded binaries to the repository.
 
+## Selected upstream baseline
+
+**Decision:** use FoxtrotGPS upstream Bazaar revision 332, version `1.2.2+bzr332`, from Ubuntu Noble's `foxtrotgps 1.2.2+bzr332-1build4` source package. The exact archive provenance, SHA-256 values, license details, existing packaging notes, and baseline build/test results are recorded in [UPSTREAM.md](UPSTREAM.md).
+
+**Benefit:** this is a pinned, independently packaged snapshot one Bazaar revision newer than Debian Bookworm's `1.2.2+bzr331-1`. Its source package provides existing Debian-family packaging and copyright metadata to inspect as references.
+
+**Trade-off:** the newer revision does not solve the Debian 13 compatibility problem. The package still depends on GTK 2 and libglade, and the old packaging targets a system where those dependencies are available. Treat that packaging as reference material, not ready-to-use Debian 13 packaging.
+
+**Baseline findings:** the source builds in Ubuntu 24.04 when prepared with the package's local documentation links. Upstream has no functional tests; this branch adds four converter regression cases to `make check`. On Debian 13, configure fails because `libglade2-dev` is unavailable. The port must replace the libglade dependency and keep the regression suite passing.
+
 ## Porting phases
 
 ### 1. Establish the upstream baseline
@@ -69,7 +79,7 @@ This repository is a downstream fork/port of FoxtrotGPS. Keep upstream attributi
 3. Port the UI/resource loading and related APIs, if required by the selected target stack.
 4. Fix remaining compile/runtime compatibility issues in focused commits.
 5. Add or complete Debian packaging.
-6. Add tests, verification notes, and user-facing port documentation.
+6. Expand regression coverage, verification notes, and user-facing port documentation as the Debian 13 changes land.
 
 If source import and planning are intentionally combined into a single first code commit, keep that commit limited to the upstream baseline, this plan, provenance, and only the minimal changes needed to make the baseline build. Avoid combining a broad UI rewrite and packaging overhaul into an opaque initial import.
 
