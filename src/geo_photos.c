@@ -225,7 +225,7 @@ geo_photos_open_dialog_photo_correlate()
 		GtkWidget *dbinsert_cb;
 		GtkLabel *dbinsert_label;
 		dialog_photo_correlate =
-			glade_xml_get_widget (gladexml, "dialog_geocode");
+			ui_builder_get_widget (builder, "dialog_geocode");
 		dbinsert_cb =
 			lookup_widget (dialog_photo_correlate,
 		                       "checkbutton14");
@@ -267,7 +267,7 @@ geo_photos_open_dialog_image_data()
 
 	if(!dialog_image_data)
 	{
-		dialog_image_data = glade_xml_get_widget (gladexml,
+		dialog_image_data = ui_builder_get_widget (builder,
 							  "dialog_image_data");
 		gtk_widget_show(dialog_image_data);
 
@@ -677,7 +677,7 @@ geo_photo_close_dialog_photo_correlate()
 {
 	GtkWidget *label;
 
-	dialog_geocode_result = glade_xml_get_widget (gladexml,
+	dialog_geocode_result = ui_builder_get_widget (builder,
 						      "dialog_geocode_result");
 
 	label = lookup_widget(dialog_geocode_result, "label177");

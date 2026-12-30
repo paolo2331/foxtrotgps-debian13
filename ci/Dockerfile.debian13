@@ -1,0 +1,41 @@
+FROM debian:trixie AS build
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        autoconf \
+        automake \
+        build-essential \
+        gettext \
+        help2man \
+        imagemagick \
+        intltool \
+        libbluetooth-dev \
+        libcurl4-gnutls-dev \
+        libexif-dev \
+        libgps-dev \
+        libgtk2.0-dev \
+        libsoup2.4-dev \
+        libsqlite3-dev \
+        libtool \
+        libxml2-dev \
+        pkg-config \
+        texinfo \
+        xauth \
+        xdotool \
+        xvfb \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+COPY . .
+
+RUN ln -s ../screenshots doc/screenshots \
+    && ln -s changelog/ChangeLog ChangeLog \
+    && ./autogen.sh \
+    && ./configure \
+    && make -C doc stamp-vti \
+    && make -j2
+
+FROM build AS test
+RUN make check

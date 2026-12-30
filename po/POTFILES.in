@@ -40,5 +40,5 @@ src/hrm_functions.h
 # Data files
 data/foxtrotgps.desktop.in
 [type: gettext/gsettings]data/org.foxtrotgps.gschema.xml
-data/foxtrotgps.glade
+data/foxtrotgps.ui
 

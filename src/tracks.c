@@ -368,7 +368,7 @@ tracks_open_tracks_dialog()
 
 
 
-	window12 = glade_xml_get_widget(gladexml, "window12");
+	window12 = ui_builder_get_widget(builder, "window12");
 	gtk_widget_show(window12);
 
 	vbox = lookup_widget(window12, "vbox39");

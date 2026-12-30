@@ -11,7 +11,6 @@
 #include <string.h>
 #include <gtk/gtk.h>
 
-#include <glade/glade.h>
 
 #include "interface.h"
 #include "support.h"
@@ -39,8 +38,8 @@ main (int argc, char *argv[])
 		 N_("Print the program version and exit"), NULL},
 		{"fullscreen", 0, 0, G_OPTION_ARG_NONE, &fullscreen,
 		 N_("Start in fullscreen mode"), NULL},
-		{"gui", 0, 0, G_OPTION_ARG_FILENAME, &gladefile,
-		 N_("Load the GUI from this GladeXML file"), "GLADEFILE"},
+		{"gui", 0, 0, G_OPTION_ARG_FILENAME, &uifile,
+		 N_("Load the GUI from this GtkBuilder file"), "UIFILE"},
 		{"lat", 0, 0, G_OPTION_ARG_STRING, &waypoint_lat,
 		 N_("Select waypoint's latitude"), "LAT"},
 		{"lon", 0, 0, G_OPTION_ARG_STRING, &waypoint_lon,
@@ -101,11 +100,11 @@ main (int argc, char *argv[])
 	add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
 
 
-	glade_init ();
 
-	gladexml = glade_xml_new (gladefile, NULL, GETTEXT_PACKAGE);
 
-	if (!gladexml)
+	builder = ui_builder_new (uifile, NULL, GETTEXT_PACKAGE);
+
+	if (!builder)
 	{
 		/* Developers may run into this if they're naively
 		   trying to run from the build-tree without having
@@ -128,10 +127,10 @@ main (int argc, char *argv[])
 			 PACKAGE, PACKAGE);
 	}
 
-	glade_xml_signal_autoconnect (gladexml);
+	ui_builder_connect_signals (builder);
 
 	pre_init();
-	window1 = glade_xml_get_widget (gladexml, "window1");
+	window1 = ui_builder_get_widget (builder, "window1");
 	char *window_title =
 		g_strdup_printf (gtk_window_get_title (GTK_WINDOW (window1)),
 		                 _(PACKAGE_NAME));
@@ -198,20 +197,20 @@ main (int argc, char *argv[])
 		gtk_toggle_tool_button_set_active(toggle, TRUE);
 	}
 
-	window2 = glade_xml_get_widget (gladexml, "window2");
-	window3 = glade_xml_get_widget (gladexml, "window3");
-	menu1 = glade_xml_get_widget (gladexml, "menu1");
-	route_menu = glade_xml_get_widget (gladexml, "route_menu");
+	window2 = ui_builder_get_widget (builder, "window2");
+	window3 = ui_builder_get_widget (builder, "window3");
+	menu1 = ui_builder_get_widget (builder, "menu1");
+	route_menu = ui_builder_get_widget (builder, "route_menu");
 
 #ifdef ENABLE_HRM
-	gtk_widget_show (glade_xml_get_widget (gladexml, "frame15"));
+	gtk_widget_show (ui_builder_get_widget (builder, "frame15"));
 #else
 	/* It looks like we can't hide widgets attached to a grid,
 	   so the next best thing is to just `null them out':
 	 */
-	gtk_label_set_label (glade_xml_get_widget (gladexml, "label205"), "");
-	gtk_label_set_label (glade_xml_get_widget (gladexml, "label206"), "");
-	gtk_label_set_label (glade_xml_get_widget (gladexml, "label207"), "");
+	gtk_label_set_label (ui_builder_get_widget (builder, "label205"), "");
+	gtk_label_set_label (ui_builder_get_widget (builder, "label206"), "");
+	gtk_label_set_label (ui_builder_get_widget (builder, "label207"), "");
 #endif
 
 	init();

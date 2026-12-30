@@ -744,7 +744,7 @@ on_button7_clicked                     (GtkButton       *button,
 	GtkWidget	*entry_dir;
 	GtkWidget	*togglebutton;
 
-	dialog1 = glade_xml_get_widget (gladexml, "dialog1");
+	dialog1 = ui_builder_get_widget (builder, "dialog1");
 
 	entry_repo = lookup_widget(dialog1, "entry5");
 	entry_uri = lookup_widget(dialog1, "entry20");
@@ -863,18 +863,18 @@ on_item3_activate                      (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
 	GSList *list;
-	GladeXML *gladexml;
+	GtkBuilder *builder;
 	GtkWidget *label, *window, *friend_box, *widget, *hseparator;
 	gchar buffer[8192];
 	gboolean friend_found = FALSE;
 	float lat, lon,lat_deg,lon_deg;
 	float distance=0;
 
-	gladexml = glade_xml_new (gladefile, "window8", GETTEXT_PACKAGE);
-	glade_xml_signal_autoconnect (gladexml);
-	window = glade_xml_get_widget (gladexml, "window8");
+	builder = ui_builder_new (uifile, "window8", GETTEXT_PACKAGE);
+	ui_builder_connect_signals (builder);
+	window = ui_builder_get_widget (builder, "window8");
 	g_signal_connect_swapped (window, "destroy",
-				  G_CALLBACK (g_object_unref), gladexml);
+				  G_CALLBACK (g_object_unref), builder);
 
 	widget = lookup_widget(window, "vbox35");
 	gtk_widget_show (window);
@@ -1367,7 +1367,7 @@ on_button20_clicked                    (GtkButton       *button,
 {
 	GtkWidget *dialog3, *entry;
 
-	dialog3 = glade_xml_get_widget (gladexml, "dialog3");
+	dialog3 = ui_builder_get_widget (builder, "dialog3");
 	entry = lookup_widget(dialog3, "entry12");
 	gtk_entry_set_text(GTK_ENTRY(entry), global_track_dir);
 
@@ -1469,7 +1469,7 @@ on_item8_activate                      (GtkMenuItem     *menuitem,
 {
 	GtkWidget *dialog4;
 
-	dialog4 = glade_xml_get_widget (gladexml, "dialog4");
+	dialog4 = ui_builder_get_widget (builder, "dialog4");
 	gtk_widget_show(dialog4);
 }
 
@@ -1671,7 +1671,7 @@ void
 on_button21_clicked                    (GtkButton       *button,
                                         gpointer         user_data)
 {
-	GladeXML *gladexml;
+	GtkBuilder *builder;
 	GtkWidget *widget;
 	GtkWidget *drawingarea;
 
@@ -1682,11 +1682,11 @@ on_button21_clicked                    (GtkButton       *button,
 	GError	*error = NULL;
 	GdkGC *gc;
 
-	gladexml = glade_xml_new (gladefile, "win13_biggeo", GETTEXT_PACKAGE);
-	glade_xml_signal_autoconnect (gladexml);
-	widget = glade_xml_get_widget (gladexml, "win13_biggeo");
+	builder = ui_builder_new (uifile, "win13_biggeo", GETTEXT_PACKAGE);
+	ui_builder_connect_signals (builder);
+	widget = ui_builder_get_widget (builder, "win13_biggeo");
 	g_signal_connect_swapped (widget, "destroy",
-				  G_CALLBACK (g_object_unref), gladexml);
+				  G_CALLBACK (g_object_unref), builder);
 
 	gtk_widget_show(widget);
 
@@ -1763,7 +1763,7 @@ on_item14_activate                     (GtkWidget       *widget,
 {
 	GtkWidget *dialog, *combobox;
 
-	dialog = glade_xml_get_widget (gladexml, "dialog6");
+	dialog = ui_builder_get_widget (builder, "dialog6");
 	gtk_widget_show(dialog);
 
 	combobox = lookup_widget(dialog, "combobox4");
@@ -2190,7 +2190,7 @@ void
 on_button33_clicked                    (GtkButton       *button,
                                         gpointer         user_data)
 {
-	GladeXML *gladexml;
+	GtkBuilder *builder;
 
 	GtkWidget *widget;
 	GtkTextBuffer *tbuffer;
@@ -2206,11 +2206,11 @@ on_button33_clicked                    (GtkButton       *button,
 
 
 
-	gladexml = glade_xml_new (gladefile, "window10", GETTEXT_PACKAGE);
-	glade_xml_signal_autoconnect (gladexml);
-	window = glade_xml_get_widget (gladexml, "window10");
+	builder = ui_builder_new (uifile, "window10", GETTEXT_PACKAGE);
+	ui_builder_connect_signals (builder);
+	window = ui_builder_get_widget (builder, "window10");
 	g_signal_connect_swapped (window, "destroy",
-				  G_CALLBACK (g_object_unref), gladexml);
+				  G_CALLBACK (g_object_unref), builder);
 	gtk_widget_show(window);
 
 
@@ -2401,18 +2401,18 @@ void
 on_button34_clicked                    (GtkButton       *button,
                                         gpointer         user_data)
 {
-	GladeXML *gladexml;
+	GtkBuilder *builder;
 	GtkWidget *widget, *widget2;
 	poi_t *p;
 
 	p = user_data;
-	gladexml = glade_xml_new (gladefile,
+	builder = ui_builder_new (uifile,
 				  "dialog7",
 				  GETTEXT_PACKAGE);
-	glade_xml_signal_autoconnect (gladexml);
-	widget = glade_xml_get_widget (gladexml, "dialog7");
+	ui_builder_connect_signals (builder);
+	widget = ui_builder_get_widget (builder, "dialog7");
 	g_signal_connect_swapped (widget, "destroy",
-				  G_CALLBACK (g_object_unref), gladexml);
+				  G_CALLBACK (g_object_unref), builder);
 	gtk_widget_show(widget);
 
 	widget2 = lookup_widget(widget, "okbutton6");
@@ -2560,7 +2560,7 @@ on_button38_clicked                    (GtkButton       *button,
 	GtkWidget	*togglebutton;
 	repo_t		*repo;
 
-	dialog8 = glade_xml_get_widget (gladexml, "dialog8");
+	dialog8 = ui_builder_get_widget (builder, "dialog8");
 
 	entry_repo = lookup_widget(dialog8, "entry24");
 	entry_uri = lookup_widget(dialog8, "entry25");
@@ -2916,20 +2916,20 @@ on_itemgeocode1_activate               (GtkWidget       *widget,
 	return FALSE;
 }
 
-gboolean
-on_itemgeocode1_expose_event (GtkWidget *widget, GdkEvent *event, gpointer user_data)
+void
+on_itemgeocode1_connect_proxy (GtkAction *action,
+                                GtkWidget *proxy,
+                                gpointer user_data)
 {
 	if (system ("command -v gpscorrelate > /dev/null") != 0) {
-		gtk_widget_set_sensitive (widget, FALSE);
+		gtk_action_set_sensitive (action, FALSE);
 		gtk_widget_set_tooltip_text
-			(widget, _("gpscorrelate is necessary for this feature "
-			           "but does not appear to be installed."));
+			(proxy, _("gpscorrelate is necessary for this feature "
+			          "but does not appear to be installed."));
 	} else {
-		gtk_widget_set_sensitive (widget, TRUE);
-		gtk_widget_set_tooltip_text (widget, NULL);
+		gtk_action_set_sensitive (action, TRUE);
+		gtk_widget_set_tooltip_text (proxy, NULL);
 	}
-
-	return FALSE;
 }
 
 
@@ -3359,7 +3359,7 @@ on_item23_button_release_event         (GtkWidget       *widget,
 	GtkWidget *label, *button, *entry, *cbox;
 
 	if (!dialog10)
-		dialog10 = glade_xml_get_widget (gladexml, "dialog10");
+		dialog10 = ui_builder_get_widget (builder, "dialog10");
 
 	gtk_widget_show(dialog10);
 
