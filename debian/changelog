@@ -1,0 +1,5 @@
+foxtrotgps (1.2.2+bzr332+debian13-1) trixie; urgency=medium
+
+  * Add Debian packaging for the Debian 13 GtkBuilder port.
+
+ -- FoxtrotGPS maintainers <foss-gps@lists.osgeo.org>  Thu, 31 Dec 2026 11:44:51 +0100

@@ -1,0 +1,40 @@
+Source: foxtrotgps
+Section: comm
+Priority: optional
+Maintainer: FoxtrotGPS maintainers <foss-gps@lists.osgeo.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-autoreconf,
+ autoconf,
+ automake,
+ gettext,
+ help2man,
+ imagemagick,
+ intltool,
+ libbluetooth-dev [linux-any],
+ libcurl4-gnutls-dev | libcurl4-openssl-dev,
+ libexif-dev,
+ libgps-dev,
+ libgtk2.0-dev,
+ libsqlite3-dev,
+ libtool,
+ libxml2-dev,
+ pkg-config,
+ texinfo,
+ xauth,
+ xdotool,
+ xvfb
+Standards-Version: 4.7.2.0
+Rules-Requires-Root: no
+Homepage: https://www.foxtrotgps.org/
+
+Package: foxtrotgps
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Suggests: gpsd
+Description: GTK+ mapping and GPS application
+ FoxtrotGPS is a GTK+ mapping application for viewing maps and GPS
+ positions. It includes track, waypoint, point-of-interest, and photo
+ geotagging tools.
+ .
+ This downstream package targets Debian 13 and uses GTK 2 with GtkBuilder.
