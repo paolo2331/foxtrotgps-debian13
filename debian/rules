@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --with autoreconf
+
+override_dh_auto_configure:
+	ln -sfn ../screenshots doc/screenshots
+	ln -sfn changelog/ChangeLog ChangeLog
+	dh_auto_configure -- --prefix=/usr
+
+override_dh_auto_build:
+	$(MAKE) -C doc stamp-vti
+	dh_auto_build

@@ -1,0 +1,9 @@
+FoxtrotGPS Debian 13 port
+========================
+
+This package builds the FoxtrotGPS 1.2.2+bzr332 source baseline with the
+Debian 13 GtkBuilder port. It uses GTK 2.
+
+GPS input requires a running gpsd service and a supported receiver or GPS
+feed. Map tiles require network access. Heart-rate monitor support is built
+when BlueZ development files are available at build time.
